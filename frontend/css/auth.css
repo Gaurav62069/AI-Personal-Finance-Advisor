@@ -1,0 +1,320 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --bg-start: #0D1117;
+    --bg-end: #161B22;
+    --surface-color: #1C2128;
+    --primary-text-color: #CDD5DE;
+    --secondary-text-color: #8B949E;
+    --border-color: #30363D;
+    --accent-color: #2DD4BF;
+    --error-color: #F87171;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    color: var(--primary-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.auth-container {
+    background-color: var(--surface-color);
+    padding: 30px 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.form-control {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-control label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--secondary-text-color);
+}
+
+.form-control input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-start);
+    color: var(--primary-text-color);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: var(--accent-color);
+    color: var(--bg-start);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #14B8A6;
+}
+
+.switch-link {
+    margin-top: 20px;
+    color: var(--secondary-text-color);
+}
+
+.switch-link a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.message, .error {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    display: none; /* Hidden by default */
+}
+
+.message {
+    background-color: rgba(45, 212, 191, 0.2);
+    color: var(--accent-color);
+}
+
+.error {
+    background-color: rgba(248, 113, 113, 0.2);
+    color: var(--error-color);
+}
+/* password toggle styles */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 44px; /* space for the eye button */
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-text-color);
+    border-radius: 6px;
+}
+
+/* slightly bigger hit area on mobile */
+.password-toggle:focus {
+    outline: 2px solid rgba(45,212,191,0.18);
+}
+
+/* optional: when revealed, change icon color */
+.password-toggle.revealed {
+    color: var(--accent-color);
+}
+
+
+/* ===== PRO NEON THEME ADDED BY ASSISTANT ===== */
+
+/* === AI Dashboard Pro Neon Edition (Purple-Blue Tone) === */
+:root{
+  --pro-bg-1: #07070a;
+  --pro-bg-2: #0f1624;
+  --pro-surface: rgba(255,255,255,0.03);
+  --pro-border: rgba(255,255,255,0.06);
+  --pro-purple: #8b5cf6;
+  --pro-blue: #3b82f6;
+  --pro-accent: linear-gradient(90deg, rgba(139,92,246,0.95), rgba(59,130,246,0.95));
+  --pro-text: #e6eef8;
+  --pro-muted: #9aa4b2;
+  --glass-blur: 10px;
+  --card-radius: 14px;
+}
+
+/* Page background: deep purple-blue gradient with soft radial halos */
+body {
+  background-color: var(--pro-bg-1);
+  background-image:
+    radial-gradient(600px 400px at 15% 20%, rgba(139,92,246,0.12), transparent 18%),
+    radial-gradient(600px 400px at 85% 80%, rgba(59,130,246,0.10), transparent 22%),
+    linear-gradient(180deg, var(--pro-bg-1), var(--pro-bg-2));
+  color: var(--pro-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.6s ease;
+}
+
+/* Glass panels: consistent across layout and auth */
+.container, .auth-container, .summary-box, .input-section, .display-section,
+.advisor-section, .budget-section, .card, .section, .content-box {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--pro-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--card-radius);
+  box-shadow: 0 6px 30px rgba(4,6,14,0.6), 0 0 30px rgba(59,130,246,0.03);
+  transition: transform 0.28s cubic-bezier(.2,.9,.2,1), box-shadow 0.28s ease;
+}
+
+/* Slight lift on hover for interactive panels */
+.container:hover, .card:hover, .auth-container:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 50px rgba(4,6,14,0.7), 0 0 60px rgba(139,92,246,0.08);
+}
+
+/* Headings: subtle gradient clipped text for premium look */
+h1,h2,h3,h4 {
+  background: linear-gradient(90deg, var(--pro-purple), var(--pro-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* Buttons: dark inner, neon gradient border and glow on hover */
+button, .btn {
+  background: linear-gradient(180deg, rgba(10,12,20,0.85), rgba(10,12,20,0.7));
+  color: var(--pro-text);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+  overflow: visible;
+  transition: all 0.28s ease;
+  box-shadow: 0 6px 18px rgba(2,4,8,0.6);
+}
+
+/* Neon border pseudo element for subtle glow */
+button::before, .btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(139,92,246,0.12), rgba(59,130,246,0.12));
+  z-index: -1;
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  transform: scale(0.98);
+}
+
+button:hover::before, .btn:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+button:hover, .btn:hover {
+  /* transform: translateY(-3px); */
+  box-shadow: 0 18px 40px rgba(59,130,246,0.08), 0 6px 30px rgba(139,92,246,0.06);
+}
+
+/* Primary gradient action */
+.btn-primary, .btn-action {
+  border: 1px solid rgba(139,92,246,0.18);
+  background: linear-gradient(90deg, rgba(139,92,246,0.06), rgba(59,130,246,0.06));
+  color: var(--pro-text);
+}
+
+/* Accent filled look when needed */
+.btn-solid {
+  background: var(--pro-accent);
+  color: white;
+  box-shadow: 0 8px 40px rgba(59,130,246,0.12);
+  border: none;
+}
+
+/* Inputs and selects: transparent inside, neon focus */
+input, textarea, select {
+  background: rgba(255,255,255,0.02);
+  color: var(--pro-text);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px;
+  transition: box-shadow 0.22s ease, border 0.22s ease;
+}
+
+/* Focus ring with purple-blue neon */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 18px rgba(59,130,246,0.22), 0 0 8px rgba(139,92,246,0.08);
+  border: 1px solid rgba(59,130,246,0.25);
+}
+
+/* Form labels and helper text */
+.form-control label, .helper-text {
+  color: var(--pro-muted);
+  font-size: 0.92rem;
+}
+
+/* Cards inside lists: softer edges and inner glow */
+.list li, .history-item, .budget-item, .receipt-preview {
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 18px rgba(2,4,8,0.6);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* Toasts and alerts: glass + accent left border */
+.toast {
+  background: rgba(255,255,255,0.02);
+  border-left: 4px solid rgba(59,130,246,0.9);
+  color: var(--pro-text);
+  box-shadow: 0 8px 30px rgba(2,4,8,0.6);
+}
+
+/* Robot/chat toggle refined to match theme */
+.robot-toggle-btn {
+  background: linear-gradient(90deg, rgba(139,92,246,0.95), rgba(59,130,246,0.95));
+  border: 2px solid rgba(255,255,255,0.06);
+  box-shadow: 0 8px 30px rgba(59,130,246,0.08);
+}
+
+/* subtle animations */
+@keyframes softPulse {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-3px); opacity: 0.98; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.pulse { animation: softPulse 3s ease-in-out infinite; }
+
+/* Responsive tweak keep same look on mobile */
+@media (max-width: 960px) {
+  .container { padding: 18px; border-radius: 12px; }
+  header h1 { font-size: 1.3rem; }
+}
+
+/* End of Pro Neon CSS */

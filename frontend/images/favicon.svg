@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Dark background to match your app's theme -->
+  <rect width="32" height="32" rx="5" fill="#1A202C"/>
+  <!-- Wallet Icon in your app's accent color -->
+  <path d="M25,8H7A2,2,0,0,0,5,10V22a2,2,0,0,0,2,2H25a2,2,0,0,0,2-2V10A2,2,0,0,0,25,8ZM7,10H25a0,0,0,0,1,0,0v2H7a2,2,0,0,1-2-2A0,0,0,0,1,7,10ZM21,19a1,1,0,1,1,1-1A1,1,0,0,1,21,19Z" fill="#38B2AC"/>
+</svg>

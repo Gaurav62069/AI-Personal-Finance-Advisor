@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Personal Finance Advisor</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Third-party libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  </head>
+  <body>
+    <!-- Main Page Content Wrapper -->
+    <div id="page-content">
+      <header>
+        <h1>AI Personal Finance Advisor</h1>
+
+        <div class="auth-controls">
+          <div id="user-info" style="display: none">
+            <span id="user-email"></span>
+            <button id="logout-btn" class="btn btn-logout">Logout</button>
+          </div>
+
+          <div id="guest-info">
+            <a href="login.html" class="btn btn-secondary">Login</a>
+            <a href="signup.html" class="btn">Sign Up</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- All your existing sections go here -->
+        <div class="summary-container">
+          <div class="summary-box">
+            <h4>Income</h4>
+            <p id="money-plus" class="money plus">+₹0.00</p>
+          </div>
+          <div class="summary-box">
+            <h4>Expense</h4>
+            <p id="money-minus" class="money minus">-₹0.00</p>
+          </div>
+          <div class="summary-box">
+            <h4>Balance</h4>
+            <p id="balance" class="money">₹0.00</p>
+          </div>
+        </div>
+        <div class="input-section">
+          <h2>Add New Transaction</h2>
+          <form id="expense-form">
+            <div class="form-control">
+              <label for="description">Description</label>
+              <input
+                type="text"
+                id="description"
+                placeholder="e.g., Salary, Coffee..."
+                required
+              />
+            </div>
+            <div class="form-control" id="transaction-type">
+              <label>Type</label>
+              <div class="type-container">
+                <input
+                  type="radio"
+                  id="type-income"
+                  name="type"
+                  value="income"
+                  checked
+                />
+                <label for="type-income" class="type-label">Income</label>
+                <input
+                  type="radio"
+                  id="type-expense"
+                  name="type"
+                  value="expense"
+                />
+                <label for="type-expense" class="type-label">Expense</label>
+              </div>
+            </div>
+            <div class="form-control">
+              <label for="amount">Amount (₹)</label>
+              <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount..."
+                required
+              />
+            </div>
+            <div class="form-control">
+              <label for="category">Category</label>
+              <select id="category" required>
+                <option value="" disabled selected>
+                  --- Select Category ---
+                </option>
+                <option value="Income">Income</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Education">Education</option>
+                <option value="Medical">Medical</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="submit-container">
+              <button type="submit" class="btn">Add Transaction</button>
+              <button
+                type="button"
+                id="voice-btn"
+                class="voice-btn"
+                title="Add with Voice"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  fill="currentColor"
+                >
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="receipt-scan-section">
+            <hr />
+            <h2>Scan a Receipt</h2>
+            <div class="receipt-uploader">
+              <div class="receipt-preview">
+                <img id="receipt-preview-img" src="#" alt="Receipt Preview" />
+                <span id="receipt-preview-text">Image Preview</span>
+              </div>
+              <input
+                type="file"
+                id="receipt-upload-input"
+                accept="image/*"
+                hidden
+              />
+              <button
+                type="button"
+                id="choose-receipt-btn"
+                class="btn btn-secondary"
+              >
+                Choose Image
+              </button>
+              <button
+                type="button"
+                id="scan-receipt-btn"
+                class="btn"
+                style="display: none"
+              >
+                Scan Now
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="display-section">
+          <h2>Spending Breakdown</h2>
+          <canvas id="expense-chart"></canvas>
+          <h2>History</h2>
+          <ul id="expense-list" class="list"></ul>
+        </div>
+        <div class="budget-section">
+          <h2>Budget Planner</h2>
+          <div id="budget-list"></div>
+          <div class="budget-actions">
+            <button
+              type="button"
+              id="suggest-budget-btn"
+              class="btn btn-secondary"
+            >
+              Get AI Suggestion
+            </button>
+            <button type="button" id="save-budget-btn" class="btn">
+              Save Budgets
+            </button>
+          </div>
+        </div>
+        <div class="advisor-section">
+          <h2>💡 Smart Advisor</h2>
+          <div id="forecast-box">
+            <h4>Monthly Expense Forecast</h4>
+            <p id="forecast-amount">Calculating...</p>
+          </div>
+          <ul id="advisor-list" class="list"></ul>
+        </div>
+      </main>
+    </div>
+
+    <!-- Chatbot UI Elements -->
+    <aside id="chat-widget" class="chat-aside">
+      <div class="chat-header">
+        <h3>FinBot Assistant</h3>
+        <button id="close-chat-btn">&times;</button>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <form id="chat-form" class="chat-input">
+        <input
+          type="text"
+          id="chat-input-field"
+          placeholder="Ask a question..."
+          autocomplete="off"
+        />
+        <button type="submit">Send</button>
+      </form>
+    </aside>
+
+    <button
+      id="chat-toggle-btn"
+      class="robot-toggle-btn"
+      title="Ask FinBot"
+      style="display: none"
+    >
+      <div class="robot-head">
+        <div class="robot-eye left"></div>
+        <div class="robot-eye right"></div>
+      </div>
+    </button>
+
+    <div id="toast-container"></div>
+    <div class="chat-overlay" id="chat-overlay"></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
